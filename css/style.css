@@ -1,0 +1,165 @@
+.grid-item {
+  padding: 20px;
+  border: 1px solid #ccc;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  margin: 0;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+body {
+  display: grid;
+  grid-template-areas:
+    "header menu"
+    "header content"
+    "footer social";
+  grid-template-columns: 1fr 2fr;
+  grid-template-rows: auto auto auto;
+  gap: 10px;
+  min-height: 100vh;
+}
+
+.header { 
+  grid-area: header;
+  text-align: center; /* вирівнювання тексту/картинки */
+  padding: 10px;      /* простий відступ */
+  background: #f0f0e8;
+}
+
+.menu { grid-area: menu; background: #ddd; }
+.content { 
+  grid-area: content; 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 10px; 
+}
+.footer { grid-area: footer; background: #dcdcdc; text-align: center; }
+.social { grid-area: social; background: #dcdcdc; }
+
+.header__logo img {
+  display: block;
+  margin: 0 auto 10px auto; /* автоматично по центру + нижній відступ */
+  max-width: 50px;
+  height: auto;
+}
+
+.header__title {
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  color: #6b5b3e;
+}
+
+.header__search {
+  margin-top: 20px; 
+}
+
+.header__search input {
+  padding: 6px 10px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.header__search button {
+  padding: 6px 10px;
+  border: none;
+  background-color: #6b5b3e;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.header__search button:hover {
+  background-color: #8a7355;
+}
+
+.menu__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: center; /* вирівнювання всіх пунктів по центру */
+}
+
+.menu__list li {
+  display: inline-block; /* робимо елементи горизонтальними */
+  margin: 0 10px;        /* відстань між пунктами */
+}
+
+.menu__list a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  padding: 5px 10px;
+  transition: 0.3s;
+}
+
+
+.menu__item a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  transition: 0.3s;
+  padding: 5px 10px;
+}
+
+.menu__item a:hover {
+  color: white;
+  background-color: #6b5b3e;
+  border-radius: 4px;
+}
+
+.content__block {
+  background: white;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+
+.content__block img {
+  max-width: 90%;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+.social__links {
+  list-style: none;
+  padding: 0;
+}
+
+.social__links li {
+  margin-bottom: 10px;
+}
+
+.social__links a {
+  text-decoration: none;
+  color: #6b5b3e;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  body {
+    display: block;
+  }
+
+    .menu-list {
+    display: block; /* вертикальне меню */
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .header__logo img {
+    width: 100px;
+  }
+}
